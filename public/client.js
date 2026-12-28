@@ -1,4 +1,5 @@
 import { ROLES, BODY, bodyPt, handPt } from './world.js';
+import { Room, TICK } from './room.js';
 import { makeWorld } from './scene.js';
 import { makeMusic } from './music.js';
 import { makeOffice } from './office-scene.js';
@@ -15,14 +16,16 @@ const INFO = {
 };
 
 // ---- Room and connection ----
+// The Node server marks the page as online. Anywhere else, such as GitHub Pages, the page runs the game itself.
+const online = 'online' in document.documentElement.dataset;
 const url = new URL(location.href);
 let code = (url.searchParams.get('room') || '').toUpperCase();
-if (!/^[A-Z0-9]{3,8}$/.test(code)) {
+if (online && !/^[A-Z0-9]{3,8}$/.test(code)) {
   code = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
   url.searchParams.set('room', code); history.replaceState(null, '', url);
 }
-let ws, myId, room = { roles: {}, players: [], peep: true }, prev, cur, curAt = 0, refused = false;
-const send = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+let ws, solo, myId, room = { roles: {}, players: [], peep: true }, prev, cur, curAt = 0, refused = false;
+const send = m => { if (solo) solo(JSON.stringify(m)); else if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
 const input = (role, d) => send({ type: 'input', role, d });
 const mine = r => room.roles[r]?.id === myId && myId !== undefined;
 const myRoles = () => ROLES.filter(mine);
@@ -31,18 +34,24 @@ const inOffice = () => cur?.level === 'office', inDance = () => cur?.level === '
 const LEVELS = ['office', 'roof', 'dance'];
 const oneScreen = () => myRoles().length === 4;
 
+function playHere() {
+  const here = new Room(), me = here.join(1, text => queueMicrotask(() => hear(text)));
+  solo = text => here.receive(me, text);
+  setInterval(() => here.step(), 1000 / TICK);
+}
+function hear(text) {
+  const m = JSON.parse(text);
+  if (m.type === 'hello') myId = m.id;
+  if (m.type === 'room') { room = m; sent = {}; ui(); }
+  if (m.type === 'state') {
+    const before = cur?.phase + cur?.level; prev = cur; cur = m; curAt = performance.now(); music?.state({ phase: m.phase, sus: m.s.sus, wobble: Math.abs(m.s.th || 0), ...(m.level === 'dance' && m.phase === 'play' ? { beat: m.s.beat, bpm: m.s.bpm } : {}) });
+    m.ev.forEach(happen); if (before !== m.phase + m.level) ui(); hud();
+  }
+}
 function connect() {
   ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?room=${code}`);
   ws.onopen = () => { if (cur) return location.reload(); send({ type: 'name', name: $('#name').value }); }; // the server restarted: pick up any new version
-  ws.onmessage = e => {
-    const m = JSON.parse(e.data);
-    if (m.type === 'hello') myId = m.id;
-    if (m.type === 'room') { room = m; sent = {}; ui(); }
-    if (m.type === 'state') {
-      const before = cur?.phase + cur?.level; prev = cur; cur = m; curAt = performance.now(); music?.state({ phase: m.phase, sus: m.s.sus, wobble: Math.abs(m.s.th || 0), ...(m.level === 'dance' && m.phase === 'play' ? { beat: m.s.beat, bpm: m.s.bpm } : {}) });
-      m.ev.forEach(happen); if (before !== m.phase + m.level) ui(); hud();
-    }
-  };
+  ws.onmessage = e => hear(e.data);
   ws.onclose = e => {
     if (e.code >= 4000) { refused = true; toast(e.reason, 1e6); return; }
     toast('Lost the connection. Trying again…', 3000); setTimeout(connect, 1500);
@@ -485,4 +494,4 @@ function frame(now) {
     g.clearRect(rect.x, rect.y, d, d); g.strokeStyle = '#f4efe2'; g.lineWidth = 4; g.strokeRect(rect.x, rect.y, d, d);
   }
 }
-ui(); connect(); requestAnimationFrame(frame);
+ui(); $('details').hidden = !online; if (online) connect(); else playHere(); requestAnimationFrame(frame);

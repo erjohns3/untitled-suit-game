@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Dance, PARTS } from '../dance.js';
+import { Dance, PARTS } from '../public/dance.js';
 import { MOVES, FLOOR, HIDE, BLOCKS } from '../public/dance-world.js';
 const seeded = a => () => { a = (a * 16807 + 11) % 2147483647; return a / 2147483647; }, DT = 1 / 30;
 // A crew that reacts after `lag` seconds, and forgets a part now and then.

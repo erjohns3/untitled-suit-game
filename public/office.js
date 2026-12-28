@@ -1,6 +1,6 @@
 // Rules for the first-person office level. Same shape as Game in sim.js, so the server treats them alike.
 import { Game, TUNE } from './sim.js';
-import { ROOM, BLOCKS, ITEMS, STATIONS, HIDE, LANES, REACH, BODY_R, tableAt, blockAt, nextTo, nearestLane, hand } from './public/office-world.js';
+import { ROOM, BLOCKS, ITEMS, STATIONS, HIDE, LANES, REACH, BODY_R, tableAt, blockAt, nextTo, nearestLane, hand } from './office-world.js';
 
 export const OFFICE = {
   walk: 2.3, turn: 1.7, look: 1.3, swing: 1.5, lift: .9,

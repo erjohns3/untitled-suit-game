@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Office } from '../office.js';
+import { Office } from '../public/office.js';
 import { ROOM, STATIONS, LANES, HIDE, free, hand } from '../public/office-world.js';
 import { robot } from './robot.js';
 

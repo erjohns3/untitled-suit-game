@@ -1,7 +1,7 @@
 // Rules for the disco level. Same shape as Game in sim.js, so the server treats them alike.
 import { Game, TUNE } from './sim.js';
-import { tempo } from './public/music.js';
-import { ROOM, FLOOR, BLOCKS, HIDE, BODY_R, MOVES, ROUNDS, PER_ROUND } from './public/dance-world.js';
+import { tempo } from './music.js';
+import { ROOM, FLOOR, BLOCKS, HIDE, BODY_R, MOVES, ROUNDS, PER_ROUND } from './dance-world.js';
 
 export const DANCE = {
   walk: 2.7, panic: 1.3,

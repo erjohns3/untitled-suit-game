@@ -1,5 +1,5 @@
 // Game rules. No networking and no drawing, so it can be tested on its own.
-import { W, BODY, HIDE, roofH, handPt } from './public/world.js';
+import { W, BODY, HIDE, roofH, handPt } from './world.js';
 
 // ---- Tuning knobs: change these to make the game easier or harder ----
 export const TUNE = {

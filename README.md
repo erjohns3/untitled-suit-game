@@ -1,14 +1,13 @@
-# Untitled Suit Game (prototype)
+# Untitled Suit Game
+
+**Play it: https://erjohns3.github.io/untitled-suit-game/**
 
 Four kids in one suit. One is the head, two are the arms, one is the legs. Try not to get noticed.
-Gamepads only: up to four, on one screen or online.
+Gamepads only: up to four, on one screen. Nothing to install.
 
-## Run it
+## How to play
 
-    npm install
-    npm start
-
-Open http://localhost:3000. Everyone presses any button to join, then someone presses Start.
+Open the link above. Everyone presses any button to join, then someone presses Start.
 Click the page once to turn the sound on (browsers insist).
 
 - Bumpers swap jobs with another player.
@@ -57,7 +56,12 @@ reach the green light before he gets you.
 
 ## Online
 
-Open "Play online instead", take a job each and share the link. Everyone needs a gamepad.
+The web link is one screen only. To play on separate computers, run the game with [Node](https://nodejs.org) 20 or newer:
+
+    npm install
+    npm start
+
+Open http://localhost:3000, then "Play online instead", take a job each and share the link. Everyone needs a gamepad.
 Friends on the same Wi-Fi use the "Same Wi-Fi" address the server prints (Windows may ask to
 allow Node through the firewall). Friends elsewhere need it hosted somewhere that runs Node and
 allows WebSockets; it reads its port from `PORT`.
@@ -65,8 +69,10 @@ Many browsers only allow gamepads on localhost or https pages, so the plain Wi-F
 
 ## Code
 
-- `sim.js` (roof and shared rules), `office.js`, `dance.js`: the rules, with difficulty settings (`TUNE`, `OFFICE`, `DANCE`) at the top
-- `server.js`: rooms and networking
+- `public/sim.js` (roof and shared rules), `public/office.js`, `public/dance.js`: the rules, with difficulty settings (`TUNE`, `OFFICE`, `DANCE`) at the top
+- `public/room.js`: one game room, run by the page itself or by the server
+- `server.js`: online play
+- `build.js` and `.github/workflows/pages.yml`: every push to `main` is tested, then published to the web link
 - `public/world.js`, `public/office-world.js`, `public/dance-world.js`: level layouts and dance moves
 - `public/scene.js`, `public/office-scene.js`, `public/dance-scene.js`: the 3D look
 - `public/client.js`: gamepads, views and menus
