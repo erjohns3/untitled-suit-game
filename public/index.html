@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untitled Suit Game</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="mask"></canvas>
+<header id="hud">
+  <div id="roles"></div>
+  <div id="sus"><span>Suspicion</span><div class="bar"><i></i></div></div>
+  <div id="jobs"></div>
+  <button id="music"></button>
+  <button id="view"></button>
+</header>
+<aside id="list" hidden></aside>
+<div id="toast" role="status"></div>
+<section id="ask" hidden><p></p><small></small><div class="opts"></div><div class="time"><i></i></div></section>
+<section id="lobby">
+  <h1>Untitled Suit Game</h1>
+  <p id="line"></p>
+  <div id="levels"><button data-level="office"><b>The office</b><span>First person. See through his eyes and get through the day’s jobs with four kids and two arms.</span></button><button data-level="roof"><b>The roof</b><span>Side view. Keep your balance and nail shingles.</span></button><button data-level="dance"><b>The disco</b><span>Third person. Copy the neon man on the beat, or get the sword.</span></button></div>
+  <div id="pads"></div>
+  <p class="tip">Grab a gamepad each. Bumpers swap jobs with another player. The top button shows or hides the checklist. D-pad left or right picks the level. Fewer than four? Jobs get shared out.</p>
+  <button id="one" class="go"></button>
+  <p id="sound">Click anywhere once to turn the sound on.</p>
+  <details>
+    <summary>Play online instead</summary>
+    <p class="tip">Pick a job each, on separate computers. Everyone needs a gamepad.</p>
+    <label>Your name <input id="name" maxlength="14" autocomplete="off"></label>
+    <div id="cards"></div>
+    <div class="row"><button id="copy">Copy invite link</button><button id="all">Take every empty job</button><button id="start">Start online</button></div>
+    <p id="who"></p>
+  </details>
+</section>
+<script type="module" src="client.js"></script>
+</body>
+</html>
